@@ -1,0 +1,30 @@
+services:
+
+  frontend:
+    build:
+      context: ./task2-react/frontend
+    container_name: assessment_frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./task2-react/frontend:/app
+      - /app/node_modules
+    networks:
+      - assessment
+
+  automation:
+    build:
+      context: ./task2-react/automation
+    container_name: assessment_automation
+    depends_on:
+      - frontend
+    volumes:
+      - ./task2-react/automation:/app
+    environment:
+      PORTAL_URL: http://frontend:5173
+    networks:
+      - assessment
+
+networks:
+  assessment:
+    driver: bridge

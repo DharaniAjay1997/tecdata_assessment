@@ -1,0 +1,13 @@
+portal:
+  url: "http://frontend:5173"
+
+credentials:
+  username: "admin"
+  password: "admin123"
+
+browser:
+  headless: true
+  slow_mo: 0
+
+timeouts:
+  default: 10000

@@ -1,0 +1,13 @@
+portal:
+  url: "https://ecare.bajajgeneral.com"
+
+browser:
+  headless: false
+  slow_mo: 0
+
+timeouts:
+  default: 15000
+
+captcha:
+  mode: "manual"
+  timeout: 120000

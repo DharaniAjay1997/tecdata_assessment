@@ -1,0 +1,38 @@
+services:
+
+  bajaj-playwright:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: bajaj-playwright
+
+    environment:
+      BAJAJ_PORTAL_URL: "https://ecare.bajajgeneral.com"
+
+      BAJAJ_USERNAME: "${BAJAJ_USERNAME}"
+      BAJAJ_PASSWORD: "${BAJAJ_PASSWORD}"
+
+      HEADLESS: "false"
+      SLOW_MO: "${SLOW_MO:-100}"
+
+      DISPLAY: ":99"
+
+    ports:
+      - "5900:5900"
+
+    volumes:
+      - ./reports:/automation/reports
+      - ./screenshots:/automation/screenshots
+
+    command:
+      [
+        "pytest",
+        "tests/test_bajaj_login.py",
+        "-v",
+        "--html=reports/report.html",
+        "--self-contained-html"
+      ]  
+    captcha:
+        timeout: 300000

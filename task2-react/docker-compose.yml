@@ -1,0 +1,38 @@
+services:
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: task2-react-frontend
+
+    ports:
+      - "5173:5173"
+
+    networks:
+      - automation-network
+
+  automation:
+    build:
+      context: ./automation
+      dockerfile: Dockerfile
+
+    container_name: task2-playwright
+
+    depends_on:
+      - frontend
+
+    environment:
+      BASE_URL: http://frontend:5173
+
+    volumes:
+      - ./automation/reports:/automation/reports
+      - ./automation/screenshots:/automation/screenshots
+
+    networks:
+      - automation-network
+
+networks:
+  automation-network:
+    driver: bridge
